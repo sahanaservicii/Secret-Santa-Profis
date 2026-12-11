@@ -303,7 +303,8 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
   }
 
   function personalLink(code) {
-    var base = location.origin + location.pathname;
+    // сохраняем query-строку: на GitHub Pages её нет, а на превью-хостах она нужна
+    var base = location.href.split("#")[0];
     return base + "#" + code;
   }
 
