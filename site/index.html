@@ -225,7 +225,7 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
       $("#form").classList.add("hidden");
       $("#done").classList.remove("hidden");
       $("#code").textContent = code;
-      $("#my-link").href = "#" + code;
+      $("#my-link").href = personalLink(code);
       $("#copy").onclick = function () { copyText(code, $("#copied")); };
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -302,9 +302,14 @@ footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
     return { list: list, errors: errors };
   }
 
+  var PREVIEW_RAW = "https://raw.githubusercontent.com/sahanaservicii/Secret-Santa-Profis/main/site/index.html";
+
   function personalLink(code) {
-    // сохраняем query-строку: на GitHub Pages её нет, а на превью-хостах она нужна
     var base = location.href.split("#")[0];
+    // htmlpreview стирает query, поэтому ссылки строим от исходного raw-адреса
+    if (location.hostname === "htmlpreview.github.io") {
+      base = "https://htmlpreview.github.io/?" + PREVIEW_RAW;
+    }
     return base + "#" + code;
   }
 
