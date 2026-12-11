@@ -5,12 +5,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d2e'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia' fill='%23f2c14e' text-anchor='middle'%3E%D0%9F%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тайный Санта · Профис</title>
-<meta name="description" content="Анкета «Тайный Санта» для сотрудников Профис: подскажи Санте, что подарить.">
+<meta name="description" content="Анкета «Тайный Санта» для сотрудников Профис: расскажи, какой подарок хочешь, и отправь организатору.">
 <style>
 :root{
   --night:#062720; --pine:#0e3d2e; --pine-2:#155844;
   --gold:#f2c14e; --gold-soft:#ffe6a8; --red:#d24a3f; --red-2:#a82f27;
-  --cream:#fffaf0; --cream-2:#fff2d9; --ink:#17251f; --muted:#6c7d72;
+  --cream:#fffaf0; --ink:#17251f; --muted:#6c7d72;
   --line:#e6d3a7; --card:#fffdf7;
   --shadow:0 18px 40px rgba(2,20,15,.35);
 }
@@ -25,7 +25,6 @@ body{
     linear-gradient(170deg,#04211b 0%, #0a3327 40%, #0d3c2d 70%, #062720 100%);
   background-attachment:fixed;
 }
-/* падающий снег — только CSS, без картинок */
 body::before{
   content:""; position:fixed; inset:-10% 0 0; pointer-events:none; z-index:0;
   background-image:
@@ -39,16 +38,11 @@ body::before{
   animation:snowfall 26s linear infinite;
   opacity:.85;
 }
-@keyframes snowfall{
-  from{transform:translate3d(0,-60px,0)}
-  to{transform:translate3d(-40px,520px,0)}
-}
+@keyframes snowfall{ from{transform:translate3d(0,-60px,0)} to{transform:translate3d(-40px,520px,0)} }
 @media (prefers-reduced-motion: reduce){ body::before{animation:none} }
-
 a{color:#0f6b4f}
 .wrap{position:relative; z-index:1; max-width:780px; margin:0 auto; padding:0 18px 64px}
 
-/* ---------- шапка ---------- */
 .top{display:flex; align-items:center; gap:14px; padding:22px 0 8px}
 .logo{
   width:50px; height:50px; border-radius:16px; flex:0 0 auto;
@@ -59,17 +53,11 @@ a{color:#0f6b4f}
   box-shadow:0 0 0 4px rgba(242,193,78,.10), 0 10px 24px rgba(0,0,0,.35);
   position:relative;
 }
-.logo::after{
-  content:""; position:absolute; inset:-14px; border-radius:22px; pointer-events:none;
-  border:1px dashed rgba(242,193,78,.25);
-}
+.logo::after{ content:""; position:absolute; inset:-14px; border-radius:22px; pointer-events:none; border:1px dashed rgba(242,193,78,.25) }
 .brand b{display:block; font:700 19px/1.2 Georgia,serif; color:var(--gold-soft); letter-spacing:.02em}
 .brand span{font-size:13px; color:#a9cfbc; letter-spacing:.03em; text-transform:uppercase}
 
-/* гирлянда */
-.garland{
-  height:26px; margin:4px 0 6px; position:relative; overflow:hidden;
-}
+.garland{height:26px; margin:4px 0 6px; position:relative; overflow:hidden}
 .garland svg{display:block; width:100%; height:26px}
 .bulb{animation:blink 2.4s ease-in-out infinite}
 .bulb:nth-child(2n){animation-delay:.6s}
@@ -78,7 +66,6 @@ a{color:#0f6b4f}
 @keyframes blink{0%,100%{opacity:.55}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){ .bulb{animation:none; opacity:1} }
 
-/* ---------- герой ---------- */
 .hero{padding:16px 0 18px; margin-bottom:22px; border-bottom:1px dashed rgba(242,193,78,.35)}
 h1{
   font:700 34px/1.15 Georgia,"Times New Roman",serif; margin:0 0 8px;
@@ -91,25 +78,23 @@ h1{
   background:rgba(210,74,63,.22); border:1px solid rgba(242,193,78,.35);
   color:#ffd9a3; font:600 12px/1 inherit; letter-spacing:.08em; text-transform:uppercase;
 }
+.countdown{
+  display:inline-flex; align-items:center; gap:8px; margin-top:12px;
+  padding:8px 14px; border-radius:12px; font-size:14px; font-weight:600;
+  background:rgba(242,193,78,.15); border:1px solid rgba(242,193,78,.45); color:#ffe6a8;
+}
+.countdown.open{background:rgba(143,215,182,.18); border-color:rgba(143,215,182,.5); color:#d6ffe9}
 
-/* ---------- карточки ---------- */
 .card{
-  position:relative;
-  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px;
   padding:24px; box-shadow:var(--shadow); margin:0 0 20px;
 }
-.card::before{
-  content:""; position:absolute; inset:8px; border-radius:12px; pointer-events:none;
-  border:1px dashed rgba(201,162,74,.28);
-}
+.card::before{ content:""; position:absolute; inset:8px; border-radius:12px; pointer-events:none; border:1px dashed rgba(201,162,74,.28) }
 .card h2{
   font:700 21px/1.25 Georgia,serif; margin:0 0 4px; color:var(--pine);
   display:flex; align-items:center; gap:10px;
 }
-.card h2 .dot{
-  width:9px; height:9px; border-radius:50%; flex:0 0 auto;
-  background:var(--red); box-shadow:0 0 0 4px rgba(210,74,63,.14);
-}
+.card h2 .dot{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:var(--red); box-shadow:0 0 0 4px rgba(210,74,63,.14) }
 .card .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
 
 .note{
@@ -120,20 +105,17 @@ h1{
 }
 .note b{color:#8a3d16}
 
-/* ---------- поля ---------- */
 label.field{display:block; margin:0 0 18px}
 label.field .lbl{display:block; font-weight:700; color:var(--pine); font-size:15px; margin-bottom:6px}
-label.field .hint{font-weight:400; color:var(--muted); font-size:13px}
+label.field .hint{font-weight:400; color:var(--muted); font-size:13px; display:block; margin-top:2px}
 input[type=text],textarea{
   width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px;
   background:#fff; font:inherit; color:var(--ink); outline:none;
   transition:border-color .15s, box-shadow .15s;
 }
-input[type=text]:focus,textarea:focus{
-  border-color:var(--gold); box-shadow:0 0 0 4px rgba(242,193,78,.25);
-}
+input[type=text]:focus,textarea:focus{ border-color:var(--gold); box-shadow:0 0 0 4px rgba(242,193,78,.25) }
 textarea{min-height:78px; resize:vertical}
-.code-area{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; min-height:120px}
+.code-area{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; min-height:130px}
 
 .picks{display:grid; gap:10px; margin:2px 0 4px}
 .pick{
@@ -142,29 +124,24 @@ textarea{min-height:78px; resize:vertical}
   transition:border-color .15s, background .15s, transform .15s;
 }
 .pick:hover{transform:translateY(-1px)}
-.pick:has(input:checked){
-  border-color:var(--red); background:#fff3ea;
-  box-shadow:0 6px 16px rgba(210,74,63,.12);
-}
+.pick:has(input:checked){ border-color:var(--red); background:#fff3ea; box-shadow:0 6px 16px rgba(210,74,63,.12) }
 .pick input{margin-top:3px; accent-color:var(--red)}
 
-/* ---------- кнопки ---------- */
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  border:0; border-radius:13px; padding:14px 24px; font:700 16px/1 inherit;
-  color:#fff; cursor:pointer; text-decoration:none;
+  border:0; border-radius:13px; padding:14px 22px; font:700 15.5px/1 inherit;
+  color:#fff; cursor:pointer; text-decoration:none; text-align:center;
   background:linear-gradient(180deg,#e2564a,#bb352c);
   box-shadow:0 10px 22px rgba(187,53,44,.35), inset 0 1px 0 rgba(255,255,255,.25);
   transition:transform .15s, box-shadow .15s, filter .15s;
 }
 .btn:hover{transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 14px 26px rgba(187,53,44,.4)}
 .btn:active{transform:translateY(0)}
-.btn.small{padding:9px 14px; font-size:14px; border-radius:10px}
-.btn.ghost{
-  background:transparent; color:var(--pine); border:1.5px solid var(--gold);
-  box-shadow:none;
-}
+.btn.small{padding:9px 14px; font-size:13.5px; border-radius:10px}
+.btn.ghost{ background:transparent; color:var(--pine); border:1.5px solid var(--gold); box-shadow:none }
 .btn.ghost:hover{background:#fff6e0}
+.btn.wa{background:linear-gradient(180deg,#3ec46d,#1f9d55); box-shadow:0 10px 22px rgba(31,157,85,.3), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.tg{background:linear-gradient(180deg,#4fa8e0,#2b7fbf); box-shadow:0 10px 22px rgba(43,127,191,.3), inset 0 1px 0 rgba(255,255,255,.25)}
 .btn.danger{background:linear-gradient(180deg,#b3352c,#8d221b)}
 .btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
 
@@ -172,52 +149,41 @@ textarea{min-height:78px; resize:vertical}
 .ok{color:#0f6b4f; font-size:14px; margin:12px 0 0; font-weight:700}
 
 .mono{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px;
   background:#f6efdd; border:1px dashed #d9c39a; border-radius:12px;
-  padding:12px 14px; word-break:break-all; color:#3c3220;
+  padding:12px 14px; word-break:break-all; color:#3c3220; white-space:pre-wrap;
 }
 
 .answer{font-size:15px; margin:0 0 12px}
-.answer b{
-  display:block; color:var(--pine-2); font-size:12px; letter-spacing:.06em;
-  text-transform:uppercase; margin-bottom:3px;
-}
+.answer b{ display:block; color:var(--pine-2); font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px }
 .answer.no b{color:var(--red)}
 .big{
-  font:700 30px/1.2 Georgia,serif; margin:2px 0 16px;
-  color:var(--pine);
+  font:700 30px/1.2 Georgia,serif; margin:2px 0 16px; color:var(--pine);
   background:linear-gradient(180deg,#0f3d2e,#1d6b4f);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
-.big::after{
-  content:""; display:block; width:64px; height:3px; margin-top:10px; border-radius:2px;
-  background:linear-gradient(90deg,var(--red),var(--gold));
-}
+.big::after{ content:""; display:block; width:64px; height:3px; margin-top:10px; border-radius:2px; background:linear-gradient(90deg,var(--red),var(--gold)) }
 
 table{width:100%; border-collapse:collapse; font-size:14px}
 th,td{text-align:left; padding:10px 9px; border-bottom:1px solid #efe1c4; vertical-align:top}
-th{
-  color:#6a5320; font-weight:700; font-size:11.5px; text-transform:uppercase;
-  letter-spacing:.06em; background:#fdf3dd;
-}
+th{ color:#6a5320; font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; background:#fdf3dd }
 tbody tr:hover{background:#fffaf0}
 td.name{font-weight:700; color:var(--pine)}
 .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
+.actions .btn{flex:1 1 auto; min-width:150px}
 details{border-top:1px dashed var(--line); padding-top:10px; margin-top:10px; font-size:14px}
 summary{cursor:pointer; color:var(--pine-2); font-weight:700}
 footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; letter-spacing:.02em}
 .hidden{display:none !important}
 .linkcell a{word-break:break-all}
-.person{
-  display:inline-flex; align-items:center; gap:8px; color:var(--pine);
-  font-weight:700;
-}
-.snowcap{position:relative}
+.share-row{display:grid; gap:10px; margin-top:6px}
+@media (min-width:560px){ .share-row{grid-template-columns:1fr 1fr} }
 @media (max-width:520px){
   h1{font-size:26px}
   .card{padding:18px; border-radius:16px}
   .wrap{padding:0 14px 48px}
   .big{font-size:24px}
+  .actions .btn{min-width:0}
 }
 </style>
 </head>
@@ -244,12 +210,27 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
     </svg>
   </div>
   <div id="app"></div>
-  <footer>Сделано для Профиса · без сервера и облака · анкеты живут в ссылках</footer>
+  <footer>Сделано для Профиса · без сервера, регистрации и паролей</footer>
 </div>
 
 <script>
 (function () {
   "use strict";
+
+  // ============================================================ настройки
+  var CONFIG = {
+    // Жеребьёвка открывается 28 декабря в 12:00 по Москве
+    drawAt: "2026-12-28T12:00:00+03:00",
+    // Контакты организатора — заполните, чтобы кнопки вели прямо в нужный чат.
+    // WhatsApp: номер в международном формате без +, пробелов и дефисов: "79001234567"
+    adminWhatsApp: "",
+    // Telegram: имя пользователя, например "profis_hr" (без @)
+    adminTelegram: "",
+    // Почта организатора
+    adminEmail: ""
+  };
+
+  var PREVIEW_RAW = "https://raw.githubusercontent.com/sahanaservicii/Secret-Santa-Profis/main/site/index.html";
 
   var $ = function (sel) { return document.querySelector(sel); };
 
@@ -300,7 +281,9 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
   }
 
   function copyText(text, okEl) {
-    var done = function () { if (okEl) { okEl.classList.remove("hidden"); setTimeout(function () { okEl.classList.add("hidden"); }, 2500); } };
+    var done = function () {
+      if (okEl) { okEl.classList.remove("hidden"); setTimeout(function () { okEl.classList.add("hidden"); }, 2500); }
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { window.prompt("Скопируйте вручную:", text); });
     } else {
@@ -308,81 +291,139 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
     }
   }
 
-  var PREVIEW_RAW = "https://raw.githubusercontent.com/sahanaservicii/Secret-Santa-Profis/main/site/index.html";
-
   function personalLink(code) {
     var base = location.href.split("#")[0];
-    // htmlpreview стирает query, поэтому ссылки строим от исходного raw-адреса
+    // htmlpreview стирает query-строку, поэтому ссылки строим от исходного raw-адреса
     if (location.hostname === "htmlpreview.github.io") {
       base = "https://htmlpreview.github.io/?" + PREVIEW_RAW;
     }
     return base + "#" + code;
   }
 
-  function field(name, label, hint, value, required, multiline) {
-    var hintHtml = hint ? ' <span class="hint">(' + esc(hint) + ')</span>' : "";
-    var star = required ? ' <span style="color:#c0392b">*</span>' : "";
-    var req = required ? " required" : "";
-    var control = multiline
-      ? '<textarea name="' + name + '" id="f-' + name + '"' + req + '>' + esc(value) + "</textarea>"
-      : '<input type="text" name="' + name + '" id="f-' + name + '" value="' + esc(value) + '"' + req + ">";
-    return '<label class="field"><span class="lbl">' + esc(label) + hintHtml + star + "</span>" + control + "</label>";
+  // ============================================================ дата и жребий
+
+  function drawDate() { return new Date(CONFIG.drawAt); }
+
+  function drawOpen() {
+    if (location.search.indexOf("test=1") >= 0) return true; // режим проверки
+    return Date.now() >= drawDate().getTime();
   }
 
-  // ------------------------------------------------------------- форма
+  function fmtDate(d) {
+    try {
+      return d.toLocaleString("ru-RU", {
+        day: "numeric", month: "long", hour: "2-digit", minute: "2-digit",
+        timeZone: "Europe/Moscow"
+      }) + " МСК";
+    } catch (e) { return d.toISOString(); }
+  }
+
+  function countdownHtml() {
+    if (drawOpen()) {
+      return '<div class="countdown open">🎁 Жеребьёвка проведена — можно узнать, кому дарить</div>';
+    }
+    var ms = drawDate().getTime() - Date.now();
+    var days = Math.floor(ms / 86400000);
+    var hours = Math.floor((ms % 86400000) / 3600000);
+    var when = days > 0 ? "через " + days + " дн. " + hours + " ч." : "через " + hours + " ч.";
+    return '<div class="countdown">⏳ Жеребьёвка ' + esc(fmtDate(drawDate())) + " · " + esc(when) + "</div>";
+  }
+
+  // ============================================================ текст анкеты
+
+  function messageText(p) {
+    var lines = ["🎅 Тайный Санта · Профис — анкета", "ФИО: " + (p.name || "")];
+    if (p.size) lines.push("Размер: " + p.size);
+    if (p.interests) lines.push("Интересы: " + p.interests);
+    if (p.joy) lines.push("Хочу в подарок: " + p.joy);
+    if (p.no) lines.push("НЕТ: " + p.no);
+    lines.push("Сюрпризы и юмор: " + (p.jokes === "neutral" ? "нет, лучше нейтральное" : "да"));
+    return lines.join("\n");
+  }
+
+  function shareLinks(text) {
+    var enc = encodeURIComponent(text);
+    var wa = CONFIG.adminWhatsApp
+      ? "https://wa.me/" + CONFIG.adminWhatsApp + "?text=" + enc
+      : "https://wa.me/?text=" + enc;
+    var tg = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + enc;
+    var mail = "mailto:" + encodeURIComponent(CONFIG.adminEmail || "") +
+      "?subject=" + encodeURIComponent("Тайный Санта — анкета") +
+      "&body=" + enc.replace(/%0A/g, "%0D%0A");
+    return { wa: wa, tg: tg, mail: mail };
+  }
+
+  function field(name, label, hint, value, required, multiline, placeholder) {
+    var hintHtml = hint ? '<span class="hint">' + esc(hint) + "</span>" : "";
+    var star = required ? ' <span style="color:#c0392b">*</span>' : "";
+    var req = required ? " required" : "";
+    var ph = placeholder ? ' placeholder="' + esc(placeholder) + '"' : "";
+    var control = multiline
+      ? '<textarea name="' + name + '" id="f-' + name + '"' + req + ph + ">" + esc(value) + "</textarea>"
+      : '<input type="text" name="' + name + '" id="f-' + name + '" value="' + esc(value) + '"' + req + ph + ">";
+    return '<label class="field"><span class="lbl">' + esc(label) + star + hintHtml + "</span>" + control + "</label>";
+  }
+
+  // ============================================================ форма
 
   function renderForm() {
-    var saved = store("santa.me");
-    var data = null;
-    try { if (saved) data = unpack(saved); } catch (e) { data = null; }
-    var d = data || { name: "", size: "", interests: "", joy: "", no: "", jokes: "fun" };
+    var saved = store("santa.me.data");
+    var d = saved || { name: "", size: "", interests: "", joy: "", no: "", jokes: "fun" };
     var app = $("#app");
     app.innerHTML =
       '<div class="hero"><span class="tag">Помоги Санте выбрать подарок</span>' +
-      '<h1>Анкета «Тайный Санта»</h1><p>Заполни — и твой Санта узнает, что ты любишь</p></div>' +
-      (data ? '<div class="note">У вас уже есть анкета на этом устройстве. ' +
-        '<a href="#" id="show-my">Показать мой код</a> — или заполните форму заново, чтобы заменить её.</div>' : "") +
-      '<div class="note">Заполните анкету → скопируйте <b>код</b> → отправьте его организатору. ' +
-      'После жеребьёвки вы получите личную ссылку с именем коллеги, которому дарите. Код никому больше не показывайте.<br><br>' +
-      '🍵 Совет: чай, какао и уютные напитки — беспроигрышный подарок, если сомневаетесь.</div>' +
+      '<h1>Тайный Санта</h1>' +
+      "<p>Заполни анкету — и твой Санта узнает, что тебе приятно получить</p>" +
+      countdownHtml() + "</div>" +
+      '<div class="note">' +
+      "<b>Как это работает.</b> Анкета отправляется организатору в один тап — без регистрации, паролей и кодов. " +
+      "<b>28 декабря</b> каждый получит личную ссылку: в ней будет имя коллеги, которому вы дарите, и его пожелания." +
+      "<br><br>🍵 Совет: если сомневаешься — чай, какао, кружка и уютные мелочи радуют почти всех." +
+      "</div>" +
       '<form class="card" id="form" novalidate>' +
-        '<h2><span class="dot"></span>Кто вы и что любите</h2>' +
-        '<p class="sub">Чем точнее ответы, тем удачнее подарок. Поля с <span style="color:#c0392b">*</span> обязательны.</p>' +
-        field("name", "ФИО", "как в списке сотрудников", d.name, true, false) +
-        field("size", "Размер", "если важно: одежда, обувь, кружка", d.size, false, false) +
-        field("interests", "Интересы / хобби", "2–3: книги, настолки, спорт, музыка, чай", d.interests, false, true) +
-        field("joy", "Точно обрадуюсь", "кружка, чай, тапочки, уют, творчество", d.joy, false, true) +
-        field("no", "Абсолютное «НЕТ»", "алкоголь, косметика, сладкое", d.no, false, true) +
+        '<h2><span class="dot"></span>Кто вы и что хотите</h2>' +
+        '<p class="sub">Чем конкретнее пожелания, тем удачнее подарок. Поля с <span style="color:#c0392b">*</span> обязательны.</p>' +
+        field("name", "ФИО", "как в списке сотрудников", d.name, true, false, "Иванова Анна Петровна") +
+        field("size", "Размер", "если важно: одежда, обувь, размер кружки", d.size, false, false, "M, обувь 38, кружка 350 мл") +
+        field("interests", "Интересы и хобби", "2–3: книги, настолки, спорт, музыка, чай", d.interests, false, true, "книги, настольные игры, чай") +
+        field("joy", "Что хочу получить в подарок", "сами пожелания: кружка, чай, тапочки, уют, творчество", d.joy, true, true, "кружка, хороший чай, тёплые тапочки") +
+        field("no", "Абсолютное «НЕТ»", "чего не дарить ни в коем случае: алкоголь, косметика, сладкое", d.no, false, true, "алкоголь, косметика") +
         '<label class="field"><span class="lbl">Сюрпризы и юмор в подарках</span>' +
           '<span class="picks">' +
             '<span class="pick"><input type="radio" name="jokes" value="fun"' + (d.jokes === "fun" ? " checked" : "") + '><span>Да, конечно! Люблю неожиданное</span></span>' +
             '<span class="pick"><input type="radio" name="jokes" value="neutral"' + (d.jokes === "neutral" ? " checked" : "") + '><span>Лучше нейтральное и милое</span></span>' +
-          '</span></label>' +
-        '<div class="actions"><button class="btn" type="submit">Получить код анкеты</button></div>' +
+          "</span></label>" +
+        '<div class="actions"><button class="btn" type="submit">Готово — отправить организатору</button></div>' +
         '<p class="err" id="err" hidden></p>' +
-      '</form>' +
+      "</form>" +
       '<div class="card hidden" id="done">' +
-        '<h2><span class="dot"></span>Код готов 🎁</h2>' +
-        '<p class="sub">Отправьте его организатору любым способом — в чат или лично. Это ваша анкета в виде кода.</p>' +
-        '<p class="mono" id="code"></p>' +
-        '<div class="actions"><button class="btn" id="copy">Скопировать код</button>' +
-        '<a class="btn ghost" id="my-link" href="#">Моя страница</a></div>' +
-        '<p class="ok hidden" id="copied">Код скопирован</p>' +
-      '</div>';
+        '<h2><span class="dot"></span>Анкета готова 🎁</h2>' +
+        '<p class="sub">Осталось отправить её организатору — выберите удобный способ. Ничего вводить и регистрироваться не нужно.</p>' +
+        '<div class="share-row">' +
+          '<a class="btn wa" id="sh-wa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
+          '<a class="btn tg" id="sh-tg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>' +
+          '<a class="btn ghost" id="sh-mail" href="#">Отправить на почту</a>' +
+          '<button class="btn ghost" id="sh-copy" type="button">Скопировать текст</button>' +
+        "</div>" +
+        '<p class="sub" style="margin-top:14px">Текст анкеты:</p>' +
+        '<p class="mono" id="msg"></p>' +
+        '<div class="actions"><a class="btn ghost" id="my-link" href="#">Моя страница</a></div>' +
+        '<p class="ok hidden" id="copied">Текст скопирован</p>' +
+      "</div>";
 
-    function showCode(code) {
+    function showDone(p) {
+      var text = messageText(p);
+      var links = shareLinks(text);
       $("#form").classList.add("hidden");
       $("#done").classList.remove("hidden");
-      $("#code").textContent = code;
-      $("#my-link").href = personalLink(code);
-      $("#copy").onclick = function () { copyText(code, $("#copied")); };
+      $("#msg").textContent = text;
+      $("#sh-wa").href = links.wa;
+      $("#sh-tg").href = links.tg;
+      $("#sh-mail").href = links.mail;
+      $("#sh-mail").classList.toggle("hidden", !CONFIG.adminEmail);
+      $("#sh-copy").onclick = function () { copyText(text, $("#copied")); };
+      $("#my-link").href = personalLink(pack(p));
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    if (data) {
-      $("#show-my").addEventListener("click", function (e) {
-        e.preventDefault(); showCode(saved);
-      });
     }
 
     $("#form").addEventListener("submit", function (e) {
@@ -393,78 +434,138 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
       if (p.name.length < 2) {
         err.textContent = "Укажите ФИО (минимум 2 символа)"; err.classList.remove("hidden"); return;
       }
+      if (!p.joy || p.joy.length < 2) {
+        err.textContent = "Напишите хотя бы одно пожелание — что хотите получить в подарок";
+        err.classList.remove("hidden"); return;
+      }
       ["size", "interests", "joy", "no"].forEach(function (k) { p[k] = (p[k] || "").slice(0, 600); });
       p.name = p.name.slice(0, 120);
-      var code = pack(p);
-      store("santa.me", code);
-      showCode(code);
+      p.jokes = p.jokes === "neutral" ? "neutral" : "fun";
+      store("santa.me.data", p);
+      showDone(p);
     });
   }
 
-  // ------------------------------------------------------------- моя ссылка
+  // ============================================================ моя страница
 
-  function renderMe(code) {
+  function renderMe(code, own) {
     var p;
     try { p = unpack(code); } catch (e) {
-      $("#app").innerHTML = '<div class="hero"><span class="tag">Личная ссылка</span><h1>Ссылка повреждена</h1>' +
-        '<p>Скопируйте её целиком</p></div>' +
+      $("#app").innerHTML =
+        '<div class="hero"><span class="tag">Личная ссылка</span><h1>Ссылка повреждена</h1><p>Скопируйте её целиком</p></div>' +
         '<div class="card"><p class="sub">Попросите организатора прислать ссылку заново.</p>' +
         '<a class="btn" href="#">К анкете</a></div>';
       return;
     }
-    $("#app").innerHTML =
-      '<div class="hero"><span class="tag">Только для вас</span><h1>Вы — Санта для:</h1>' +
-      '<p>Личная страница, не пересылайте её</p></div>' +
+    $("#app").innerHTML = own
+      ? '<div class="hero"><span class="tag">Ваша анкета</span><h1>Так вас увидит Санта</h1>' +
+        "<p>Проверьте пожелания — их получает только ваш Санта</p></div>"
+      : '<div class="hero"><span class="tag">Только для вас</span><h1>Вы — Санта для:</h1>' +
+        "<p>Личная страница, не пересылайте её</p></div>";
+    $("#app").innerHTML +=
       '<div class="card">' +
         '<div class="big">' + esc(p.name) + "</div>" +
         '<p class="answer"><b>Размер</b>' + esc(p.size || "—") + "</p>" +
-        '<p class="answer"><b>Интересы / хобби</b>' + esc(p.interests || "—") + "</p>" +
-        '<p class="answer"><b>Точно обрадуется</b>' + esc(p.joy || "—") + "</p>" +
+        '<p class="answer"><b>Интересы и хобби</b>' + esc(p.interests || "—") + "</p>" +
+        '<p class="answer"><b>Хочет в подарок</b>' + esc(p.joy || "—") + "</p>" +
         (p.no ? '<p class="answer no"><b>Абсолютное «НЕТ»</b>' + esc(p.no) + "</p>" : "") +
         '<p class="answer"><b>Сюрпризы и юмор</b>' + esc(jokesText(p.jokes)) + "</p>" +
-        '<div class="note" style="margin-bottom:0">Это только для вас. Не пересылайте ссылку и не обсуждайте подарок с получателем.</div>' +
+        (own
+          ? '<div class="note" style="margin-bottom:0">Анкета сохранена. Ссылка на неё — ваша: по ней Санта узнает, что вы любите.</div>'
+          : '<div class="note" style="margin-bottom:0">Это только для вас: не пересылайте ссылку и не обсуждайте подарок с получателем.</div>') +
       "</div>";
   }
 
-  // ------------------------------------------------------------- жеребьёвка
+  // ============================================================ разбор анкет
 
-  function sattolo(ids) {
-    var a = ids.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * i);
-      var t = a[i]; a[i] = a[j]; a[j] = t;
+  // \b не работает с кириллицей — используем явные префиксы
+  var LABEL_MAP = [
+    ["name", /^фио/i],
+    ["size", /^размер/i],
+    ["interests", /^интерес/i],
+    ["joy", /^(хочу|подарок)/i],
+    ["no", /^(нет|абсолютн)/i],
+    ["jokes", /^сюрприз/i]
+  ];
+
+  function labelKey(label) {
+    var t = String(label).toLowerCase().replace(/ё/g, "е").trim();
+    for (var i = 0; i < LABEL_MAP.length; i++) {
+      if (LABEL_MAP[i][1].test(t)) return LABEL_MAP[i][0];
     }
-    return a;
+    return null;
   }
 
-  function parseCodes(text) {
-    var seen = {}, list = [], errors = 0;
-    text.split(/[\s,;]+/).forEach(function (raw) {
-      var code = raw.trim();
-      if (!code) return;
-      try {
-        var p = unpack(code), key = normName(p.name);
-        if (!p.name || p.name.length < 2) { errors++; return; }
-        if (seen[key]) { errors++; return; }
-        seen[key] = true;
-        list.push({ code: code, p: p });
-      } catch (e) { errors++; }
+  function parseApplications(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    var people = [], current = null, lastKey = null;
+
+    function start(name) {
+      current = { name: name, size: "", interests: "", joy: "", no: "", jokes: "fun" };
+      people.push(current);
+      lastKey = "name";
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) { lastKey = null; continue; }
+
+      var m = line.match(/^([^:]{2,40}):\s*(.*)$/);
+      var key = m ? labelKey(m[1]) : null;
+
+      if (key) {
+        var value = (m[2] || "").trim();
+        if (key === "name") { start(value); }
+        else if (current) {
+          current[key] = value;
+          lastKey = key;
+        }
+      } else if (current && lastKey) {
+        // продолжение многострочного ответа
+        current[lastKey] = (current[lastKey] ? current[lastKey] + " " : "") + line;
+      } else if (/^[🎅🎁]/.test(line) || /тайный санта/i.test(line)) {
+        lastKey = null; // заголовок сообщения
+      }
+    }
+
+    var seen = {}, list = [], skipped = 0;
+    people.forEach(function (p) {
+      p.name = String(p.name || "").replace(/\s+/g, " ").trim();
+      if (p.name.length < 2) { skipped++; return; }
+      var key = normName(p.name);
+      if (seen[key]) { skipped++; return; }
+      seen[key] = true;
+      p.jokes = /^(нет|лучше|нейтр)/i.test(String(p.jokes || "")) ? "neutral" : "fun";
+      list.push(p);
     });
-    return { list: list, errors: errors };
+    return { list: list, skipped: skipped };
+  }
+
+  // ============================================================ организатор
+
+  function sattolo(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * i);
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
   }
 
   function renderAdmin() {
-    var savedRaw = store("santa.admin.codes");
+    var savedRaw = store("santa.admin.raw");
     var savedDraw = store("santa.admin.draw");
     var app = $("#app");
     app.innerHTML =
       '<div class="hero"><span class="tag">Режим организатора</span><h1>Организатор</h1>' +
-      '<p>Собрать анкеты, провести жеребьёвку, раздать ссылки</p></div>' +
+      "<p>Собрать анкеты, провести жеребьёвку, раздать ссылки " + esc(fmtDate(drawDate())) + "</p>" +
+      countdownHtml() + "</div>" +
       '<div class="card">' +
-        '<h2><span class="dot"></span>1. Соберите коды анкет</h2>' +
-        '<p class="sub">Сотрудники присылают код из анкеты. Вставьте все коды — каждый с новой строки.</p>' +
-        '<textarea class="code-area" id="codes" placeholder="Вставьте коды сюда, по одному в строке">' + esc(savedRaw || "") + "</textarea>" +
-        '<div class="actions"><button class="btn" id="parse">Разобрать коды</button>' +
+        '<h2><span class="dot"></span>1. Соберите анкеты</h2>' +
+        '<p class="sub">Сотрудники присылают анкету в WhatsApp, Telegram или на почту. ' +
+        "Скопируйте все сообщения и вставьте сюда одним куском — разбор автоматический.</p>" +
+        '<textarea class="code-area" id="raw" placeholder="🎅 Тайный Санта · Профис — анкета&#10;ФИО: Иванова Анна&#10;Размер: M&#10;Интересы: книги, чай&#10;Хочу в подарок: кружка, чай&#10;НЕТ: алкоголь&#10;Сюрпризы и юмор: да&#10;&#10;ФИО: Петров Игорь&#10;...">' + esc(savedRaw || "") + "</textarea>" +
+        '<div class="actions"><button class="btn" id="parse">Разобрать анкеты</button>' +
         '<button class="btn ghost" id="clear">Очистить</button></div>' +
         '<p class="err hidden" id="perr"></p>' +
         '<div id="people"></div>' +
@@ -474,61 +575,75 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
         '<p class="sub" id="draw-state">Сначала вставьте хотя бы две анкеты.</p>' +
         '<div class="actions">' +
           '<button class="btn" id="draw" disabled>Провести жеребьёвку</button>' +
-          '<button class="btn ghost" id="redraw">Пережеребьёвать</button>' +
+          '<button class="btn ghost" id="redraw" disabled>Пережеребьёвать</button>' +
         "</div>" +
         '<div id="result"></div>' +
       "</div>" +
-      '<div class="note">Ссылки содержат данные получателя: отправляйте каждому лично. ' +
-      'После пережеребьёвки старые ссылки перестают быть верными.</div>' +
-      '<div class="card"><details><summary>Как это устроено</summary>' +
-        '<p class="sub" style="margin-top:10px">Код анкеты — это закодированные ответы. Жеребьёвка идёт в вашем браузере ' +
-        'без сервера: никто не хранит анкеты централизованно. Личная ссылка содержит только анкету получателя, ' +
-        'имя Санты в ней не передаётся.</p></details></div>';
+      '<div class="note">Ссылки содержат пожелания получателя: отправляйте каждому лично. ' +
+      "Жеребьёвка идёт в вашем браузере — никуда не отправляется и никем не хранится.</div>" +
+      '<div class="card"><details><summary>Почему так, а не автоматическая рассылка</summary>' +
+        '<p class="sub" style="margin-top:10px">Без сервера и аккаунтов сайт не может писать в базу: все бесплатные ' +
+        "хранилища требуют ключ или блокируются. Поэтому анкеты приходят вам в мессенджер, а жеребьёвка и раздача " +
+        "происходят здесь. Зато нет регистрации, паролей и риска утечки базы.</p></details></div>";
 
     var state = { list: [], draw: null };
 
     function peopleHtml() {
       if (!state.list.length) return "";
-      var rows = state.list.map(function (x, i) {
-        var p = x.p;
-        return "<tr><td class=\"name\">" + esc(p.name) +
-          '<details><summary>анкета</summary>' +
+      var rows = state.list.map(function (p, i) {
+        return '<tr><td class="name">' + esc(p.name) +
+          "<details><summary>анкета</summary>" +
           '<p class="answer"><b>Размер</b>' + esc(p.size || "—") + "</p>" +
           '<p class="answer"><b>Интересы</b>' + esc(p.interests || "—") + "</p>" +
-          '<p class="answer"><b>Обрадуется</b>' + esc(p.joy || "—") + "</p>" +
+          '<p class="answer"><b>Хочет</b>' + esc(p.joy || "—") + "</p>" +
           '<p class="answer no"><b>НЕТ</b>' + esc(p.no || "—") + "</p>" +
           '<p class="answer"><b>Сюрпризы</b>' + esc(jokesText(p.jokes)) + "</p></details></td>" +
           '<td><button class="btn ghost small" data-rm="' + i + '">убрать</button></td></tr>';
       }).join("");
-      return '<table><thead><tr><th>Участник (' + state.list.length + ")</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>";
+      return "<table><thead><tr><th>Участник (" + state.list.length + ")</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>";
+    }
+
+    function inviteText(giverName, target) {
+      return "🎁 Тайный Санта · Профис\n\n" + giverName + ", 28 декабря жеребьёвка проведена.\n" +
+        "Вы дарите подарок: " + target.name + "\n\n" +
+        "Пожелания — по ссылке (только для вас):\n" + personalLink(pack(target)) + "\n\n" +
+        "Не пересылайте ссылку и не обсуждайте подарок с получателем 🙂";
     }
 
     function resultHtml() {
       if (!state.draw) return "";
-      var byCode = {};
-      state.list.forEach(function (x) { byCode[normName(x.p.name)] = x; });
-      var rows = Object.keys(state.draw).map(function (giver) {
-        var target = byCode[giver];
-        if (!target) return "";
-        var link = personalLink(state.draw[giver]);
-        return "<tr><td class=\"name\">" + esc(target.p.name) + "</td><td>" + esc(unpack(state.draw[giver]).name) +
-          '</td><td class="linkcell"><a href="' + esc(link) + '" target="_blank" rel="noopener">открыть</a> ' +
-          '<button class="btn ghost small" data-copy="' + esc(link) + '">копировать</button></td></tr>';
+      var rows = Object.keys(state.draw).map(function (giverKey) {
+        var target = state.draw[giverKey];
+        var giver = state.list.filter(function (x) { return normName(x.name) === giverKey; })[0];
+        var text = inviteText(giver ? giver.name : giverKey, target);
+        return "<tr><td class=\"name\">" + esc(giver ? giver.name : giverKey) +
+          "</td><td>" + esc(target.name) +
+          '</td><td class="linkcell"><a href="' + esc(personalLink(pack(target))) + '" target="_blank" rel="noopener">открыть</a> ' +
+          '<button class="btn ghost small" data-copy="' + esc(text) + '">сообщение</button></td></tr>';
       }).join("");
-      return '<table style="margin-top:14px"><thead><tr><th>Кто дарит</th><th>Кому</th><th>Ссылка</th></tr></thead><tbody>' +
-        rows + "</tbody></table>";
+      return "<table style=\"margin-top:14px\"><thead><tr><th>Кто дарит</th><th>Кому</th><th>Что отправить</th></tr></thead><tbody>" +
+        rows + "</tbody></table>" +
+        '<div class="actions"><button class="btn" id="copy-all">Скопировать все сообщения для рассылки</button></div>';
     }
 
     function refresh() {
       $("#people").innerHTML = peopleHtml();
       var n = state.list.length;
-      var drawBtn = $("#draw"), stateEl = $("#draw-state");
-      drawBtn.disabled = n < 2;
-      drawBtn.textContent = n < 2 ? "Нужно минимум 2 анкеты" : "Провести жеребьёвку";
+      var open = drawOpen();
+      var drawBtn = $("#draw"), stateEl = $("#draw-state"), redraw = $("#redraw");
+
+      drawBtn.disabled = n < 2 || !open || !!state.draw;
+      redraw.disabled = !state.draw;
+      drawBtn.textContent = n < 2 ? "Нужно минимум 2 анкеты"
+        : (open ? "Провести жеребьёвку" : "Жеребьёвка " + fmtDate(drawDate()));
       stateEl.textContent = n < 2
         ? "Сначала вставьте хотя бы две анкеты."
-        : "Анкет: " + n + ". " + (state.draw ? "Жеребьёвка уже проведена — ссылки ниже." : "Можно проводить жеребьёвку.");
+        : "Анкет: " + n + ". " + (state.draw
+            ? "Жеребьёвка проведена — отправьте каждому его сообщение."
+            : (open ? "Можно проводить жеребьёвку." : "Жеребьёвка откроется " + fmtDate(drawDate()) + "."));
+
       $("#result").innerHTML = resultHtml();
+
       document.querySelectorAll("[data-rm]").forEach(function (b) {
         b.onclick = function () {
           state.list.splice(Number(b.getAttribute("data-rm")), 1);
@@ -538,35 +653,51 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
       document.querySelectorAll("[data-copy]").forEach(function (b) {
         b.onclick = function () { copyText(b.getAttribute("data-copy"), null); b.textContent = "скопировано"; };
       });
+      var all = $("#copy-all");
+      if (all) all.onclick = function () {
+        var chunks = Object.keys(state.draw).map(function (g) {
+          var target = state.draw[g];
+          var giver = state.list.filter(function (x) { return normName(x.name) === g; })[0];
+          return inviteText(giver ? giver.name : g, target);
+        });
+        copyText(chunks.join("\n\n———\n\n"), null);
+        all.textContent = "скопировано";
+      };
     }
 
     function sync() {
-      store("santa.admin.codes", $("#codes") ? $("#codes").value : "");
-      store("santa.admin.list", state.list.map(function (x) { return { code: x.code }; }));
+      store("santa.admin.raw", $("#raw") ? $("#raw").value : "");
+      store("santa.admin.list", state.list);
       store("santa.admin.draw", state.draw);
     }
 
     function doParse() {
-      var res = parseCodes($("#codes").value);
+      var res = parseApplications($("#raw").value);
       state.list = res.list; state.draw = null;
       var perr = $("#perr");
-      if (res.errors) {
-        perr.textContent = "Пропущено строк: " + res.errors + " (повтор ФИО или битый код)";
+      if (res.skipped) {
+        perr.textContent = "Пропущено: " + res.skipped + " (нет ФИО или повтор)";
+        perr.classList.remove("hidden");
+      } else if (!res.list.length) {
+        perr.textContent = "Анкет не найдено. Проверьте, что у строк есть подписи «ФИО:», «Хочу в подарок:».";
         perr.classList.remove("hidden");
       } else perr.classList.add("hidden");
       sync(); refresh();
     }
 
-    $("#codes").addEventListener("input", sync);
+    $("#raw").addEventListener("input", sync);
     $("#parse").onclick = doParse;
-    $("#clear").onclick = function () { $("#codes").value = ""; state.list = []; state.draw = null; sync(); refresh(); $("#perr").classList.add("hidden"); };
+    $("#clear").onclick = function () {
+      $("#raw").value = ""; state.list = []; state.draw = null;
+      sync(); refresh(); $("#perr").classList.add("hidden");
+    };
     $("#draw").onclick = function () {
-      var names = state.list.map(function (x) { return normName(x.p.name); });
-      if (names.length < 2) return;
-      var order = sattolo(names), pairs = {};
+      if (state.list.length < 2 || !drawOpen()) return;
+      var keys = state.list.map(function (x) { return normName(x.name); });
+      var order = sattolo(keys), pairs = {};
       for (var i = 0; i < order.length; i++) pairs[order[i]] = order[(i + 1) % order.length];
       var byName = {};
-      state.list.forEach(function (x) { byName[normName(x.p.name)] = x.code; });
+      state.list.forEach(function (x) { byName[normName(x.name)] = x; });
       state.draw = {};
       Object.keys(pairs).forEach(function (g) { state.draw[g] = byName[pairs[g]]; });
       sync(); refresh();
@@ -577,20 +708,26 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
       state.draw = null; $("#draw").click();
     };
 
-    var saved = store("santa.admin.list") || [];
-    state.list = saved.filter(function (x) { try { unpack(x.code); return true; } catch (e) { return false; } })
-      .map(function (x) { return { code: x.code, p: unpack(x.code) }; });
+    // восстановление состояния
+    state.list = store("santa.admin.list") || [];
     state.draw = savedDraw || null;
+    if (!state.list.length && savedRaw) {
+      var res = parseApplications(savedRaw);
+      state.list = res.list;
+    }
     refresh();
   }
 
-  // ------------------------------------------------------------- роутер
+  // ============================================================ роутер
 
   function route() {
     var hash = location.hash.replace(/^#/, "");
     window.scrollTo(0, 0);
     if (hash === "admin") return renderAdmin();
-    if (hash.length > 10) return renderMe(hash);
+    if (hash.length > 10) {
+      var mine = store("santa.me.data");
+      return renderMe(hash, !!mine && pack(mine) === hash);
+    }
     return renderForm();
   }
 
