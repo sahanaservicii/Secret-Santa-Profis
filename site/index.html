@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314503c'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia' fill='%23fff' text-anchor='middle'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта · Профис</title>
+<meta name="description" content="Анкета «Тайный Санта» для сотрудников Профис: подскажи Санте, что подарить.">
+<style>
+:root{
+  --paper:#fbf6ec; --ink:#1d2b26; --muted:#6b7a72;
+  --green:#14503c; --green-2:#1d6b4f; --red:#a83a32;
+  --gold:#c8a24a; --line:#e3d7c2; --card:#fffdf8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(200,162,74,.16), transparent 45%),
+    radial-gradient(circle at 88% -6%, rgba(20,80,60,.13), transparent 40%);
+  background-repeat:no-repeat;
+}
+a{color:var(--green-2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+.top{display:flex;align-items:center;gap:12px;padding:22px 0 6px}
+.logo{
+  width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+  background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;
+  font:700 22px/1 Georgia,serif;box-shadow:0 3px 10px rgba(20,80,60,.25)
+}
+.brand b{display:block;font:600 17px/1.2 inherit}
+.brand span{font-size:13px;color:var(--muted)}
+.hero{padding:18px 0 6px;border-bottom:1px dashed var(--line);margin-bottom:22px}
+h1{font:600 30px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px;color:var(--green)}
+.hero p{margin:0;color:var(--muted);font-style:italic}
+.note{
+  background:#fff8e8;border:1px solid #efe0bf;border-radius:12px;
+  padding:12px 14px;font-size:14px;color:#6a5320;margin:18px 0
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px;box-shadow:0 1px 2px rgba(29,43,38,.05);margin:0 0 18px
+}
+.card h2{font:600 20px/1.3 Georgia,serif;margin:0 0 4px;color:var(--green)}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+label.field{display:block;margin:0 0 16px}
+label.field .lbl{display:block;font-weight:700;color:var(--green);font-size:15px;margin-bottom:5px}
+label.field .hint{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],textarea{
+  width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;font:inherit;color:var(--ink);outline:none
+}
+input[type=text]:focus,textarea:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(29,107,79,.13)}
+textarea{min-height:74px;resize:vertical}
+.code-area{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;min-height:110px}
+.picks{display:grid;gap:10px;margin:2px 0 4px}
+.pick{
+  display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;font-size:15px
+}
+.pick:has(input:checked){border-color:var(--green-2);background:#f2f8f4}
+.pick input{margin-top:3px;accent-color:var(--green-2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:11px;padding:13px 22px;font:600 16px/1 inherit;
+  background:var(--green);color:#fff;cursor:pointer;text-decoration:none
+}
+.btn:hover{background:var(--green-2)}
+.btn.small{padding:9px 14px;font-size:14px;border-radius:9px}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-size:14px;margin:10px 0 0;font-weight:600}
+.ok{color:var(--green-2);font-size:14px;margin:10px 0 0;font-weight:600}
+.mono{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+  background:#f4efe4;border:1px dashed var(--line);border-radius:10px;
+  padding:10px 12px;word-break:break-all
+}
+.answer{font-size:15px;margin:0 0 12px}
+.answer b{display:block;color:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.answer.no b{color:var(--red)}
+.big{font:600 26px/1.25 Georgia,serif;color:var(--green);margin:2px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.name{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--green-2);font-weight:600}
+footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+.hidden{display:none !important}
+.linkcell a{word-break:break-all}
+@media (max-width:520px){
+  h1{font-size:25px}
+  .card{padding:18px;border-radius:14px}
+  .wrap{padding:0 14px 48px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">П</div>
+    <div class="brand"><b>Профис</b><span>Тайный Санта · Новый год 2027</span></div>
+  </div>
+  <div id="app"></div>
+  <footer>Без сервера и облака · анкеты живут в ссылках и на вашем устройстве</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function b64dec(code) {
+    var s = code.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function pack(p) {
+    return b64enc(JSON.stringify({ n: p.name, s: p.size, i: p.interests, j: p.joy, x: p.no, k: p.jokes }));
+  }
+
+  function unpack(code) {
+    var o = JSON.parse(b64dec(String(code).trim()));
+    return {
+      name: String(o.n || ""), size: String(o.s || ""), interests: String(o.i || ""),
+      joy: String(o.j || ""), no: String(o.x || ""),
+      jokes: o.k === "neutral" ? "neutral" : "fun"
+    };
+  }
+
+  function normName(s) { return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+  function jokesText(k) {
+    return k === "fun" ? "Да, конечно! Люблю неожиданное" : "Лучше нейтральное и милое";
+  }
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return JSON.parse(localStorage.getItem(key) || "null");
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) { return null; }
+  }
+
+  function copyText(text, okEl) {
+    var done = function () { if (okEl) { okEl.classList.remove("hidden"); setTimeout(function () { okEl.classList.add("hidden"); }, 2500); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt("Скопируйте вручную:", text); });
+    } else {
+      window.prompt("Скопируйте вручную:", text);
+    }
+  }
+
+  function field(name, label, hint, value, required, multiline) {
+    var hintHtml = hint ? ' <span class="hint">(' + esc(hint) + ')</span>' : "";
+    var star = required ? ' <span style="color:var(--red)">*</span>' : "";
+    var req = required ? " required" : "";
+    var control = multiline
+      ? '<textarea name="' + name + '" id="f-' + name + '"' + req + '>' + esc(value) + "</textarea>"
+      : '<input type="text" name="' + name + '" id="f-' + name + '" value="' + esc(value) + '"' + req + ">";
+    return '<label class="field"><span class="lbl">' + esc(label) + hintHtml + star + "</span>" + control + "</label>";
+  }
+
+  // ------------------------------------------------------------- форма
+
+  function renderForm() {
+    var saved = store("santa.me");
+    var data = null;
+    try { if (saved) data = unpack(saved); } catch (e) { data = null; }
+    var d = data || { name: "", size: "", interests: "", joy: "", no: "", jokes: "fun" };
+    var app = $("#app");
+    app.innerHTML =
+      '<div class="hero"><h1>Анкета «Тайный Санта»</h1><p>Помоги Санте выбрать подарок</p></div>' +
+      (data ? '<div class="note">У вас уже есть анкета на этом устройстве. ' +
+        '<a href="#" id="show-my">Показать мой код</a> — или заполните форму заново, чтобы заменить её.</div>' : "") +
+      '<div class="note">Заполните анкету → скопируйте <b>код</b> → отправьте его организатору. ' +
+      'После жеребьёвки вы получите личную ссылку с именем коллеги, которому дарите. Код никому больше не показывайте.<br><br>' +
+      '🍵 Совет: чай, какао и уютные напитки — беспроигрышный подарок, если сомневаетесь.</div>' +
+      '<form class="card" id="form" novalidate>' +
+        '<h2>Кто вы и что любите</h2>' +
+        '<p class="sub">Чем точнее ответы, тем удачнее подарок. Поля с <span style="color:var(--red)">*</span> обязательны.</p>' +
+        field("name", "ФИО", "как в списке сотрудников", d.name, true, false) +
+        field("size", "Размер", "если важно: одежда, обувь, кружка", d.size, false, false) +
+        field("interests", "Интересы / хобби", "2–3: книги, настолки, спорт, музыка, чай", d.interests, false, true) +
+        field("joy", "Точно обрадуюсь", "кружка, чай, тапочки, уют, творчество", d.joy, false, true) +
+        field("no", "Абсолютное «НЕТ»", "алкоголь, косметика, сладкое", d.no, false, true) +
+        '<label class="field"><span class="lbl">Сюрпризы и юмор в подарках</span>' +
+          '<span class="picks">' +
+            '<span class="pick"><input type="radio" name="jokes" value="fun"' + (d.jokes === "fun" ? " checked" : "") + '><span>Да, конечно! Люблю неожиданное</span></span>' +
+            '<span class="pick"><input type="radio" name="jokes" value="neutral"' + (d.jokes === "neutral" ? " checked" : "") + '><span>Лучше нейтральное и милое</span></span>' +
+          '</span></label>' +
+        '<div class="actions"><button class="btn" type="submit">Получить код анкеты</button></div>' +
+        '<p class="err" id="err" hidden></p>' +
+      '</form>' +
+      '<div class="card hidden" id="done">' +
+        '<h2>Код готов 🎁</h2>' +
+        '<p class="sub">Отправьте его организатору любым способом — в чат или лично. Это ваша анкета в виде кода.</p>' +
+        '<p class="mono" id="code"></p>' +
+        '<div class="actions"><button class="btn" id="copy">Скопировать код</button>' +
+        '<a class="btn ghost" id="my-link" href="#">Моя страница</a></div>' +
+        '<p class="ok hidden" id="copied">Код скопирован</p>' +
+      '</div>';
+
+    function showCode(code) {
+      $("#form").classList.add("hidden");
+      $("#done").classList.remove("hidden");
+      $("#code").textContent = code;
+      $("#my-link").href = "#" + code;
+      $("#copy").onclick = function () { copyText(code, $("#copied")); };
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (data) {
+      $("#show-my").addEventListener("click", function (e) {
+        e.preventDefault(); showCode(saved);
+      });
+    }
+
+    $("#form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("#err"); err.classList.add("hidden");
+      var fd = new FormData(e.target), p = {};
+      fd.forEach(function (v, k) { p[k] = String(v).trim(); });
+      if (p.name.length < 2) {
+        err.textContent = "Укажите ФИО (минимум 2 символа)"; err.classList.remove("hidden"); return;
+      }
+      ["size", "interests", "joy", "no"].forEach(function (k) { p[k] = (p[k] || "").slice(0, 600); });
+      p.name = p.name.slice(0, 120);
+      var code = pack(p);
+      store("santa.me", code);
+      showCode(code);
+    });
+  }
+
+  // ------------------------------------------------------------- моя ссылка
+
+  function renderMe(code) {
+    var p;
+    try { p = unpack(code); } catch (e) {
+      $("#app").innerHTML = '<div class="hero"><h1>Ссылка повреждена</h1><p>Скопируйте её целиком</p></div>' +
+        '<div class="card"><p class="sub">Попросите организатора прислать ссылку заново.</p>' +
+        '<a class="btn" href="#">К анкете</a></div>';
+      return;
+    }
+    $("#app").innerHTML =
+      '<div class="hero"><h1>Вы — Санта для:</h1><p>Личная страница, не пересылайте её</p></div>' +
+      '<div class="card">' +
+        '<div class="big">' + esc(p.name) + "</div>" +
+        '<p class="answer"><b>Размер</b>' + esc(p.size || "—") + "</p>" +
+        '<p class="answer"><b>Интересы / хобби</b>' + esc(p.interests || "—") + "</p>" +
+        '<p class="answer"><b>Точно обрадуется</b>' + esc(p.joy || "—") + "</p>" +
+        (p.no ? '<p class="answer no"><b>Абсолютное «НЕТ»</b>' + esc(p.no) + "</p>" : "") +
+        '<p class="answer"><b>Сюрпризы и юмор</b>' + esc(jokesText(p.jokes)) + "</p>" +
+        '<div class="note" style="margin-bottom:0">Это только для вас. Не пересылайте ссылку и не обсуждайте подарок с получателем.</div>' +
+      "</div>";
+  }
+
+  // ------------------------------------------------------------- жеребьёвка
+
+  function sattolo(ids) {
+    var a = ids.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * i);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function parseCodes(text) {
+    var seen = {}, list = [], errors = 0;
+    text.split(/[\s,;]+/).forEach(function (raw) {
+      var code = raw.trim();
+      if (!code) return;
+      try {
+        var p = unpack(code), key = normName(p.name);
+        if (!p.name || p.name.length < 2) { errors++; return; }
+        if (seen[key]) { errors++; return; }
+        seen[key] = true;
+        list.push({ code: code, p: p });
+      } catch (e) { errors++; }
+    });
+    return { list: list, errors: errors };
+  }
+
+  function personalLink(code) {
+    var base = location.origin + location.pathname;
+    return base + "#" + code;
+  }
+
+  function renderAdmin() {
+    var savedRaw = store("santa.admin.codes");
+    var savedDraw = store("santa.admin.draw");
+    var app = $("#app");
+    app.innerHTML =
+      '<div class="hero"><h1>Организатор</h1><p>Собрать анкеты, провести жеребьёвку, раздать ссылки</p></div>' +
+      '<div class="card">' +
+        '<h2>1. Соберите коды анкет</h2>' +
+        '<p class="sub">Сотрудники присылают код из анкеты. Вставьте все коды — каждый с новой строки.</p>' +
+        '<textarea class="code-area" id="codes" placeholder="Вставьте коды сюда, по одному в строке">' + esc(savedRaw || "") + "</textarea>" +
+        '<div class="actions"><button class="btn" id="parse">Разобрать коды</button>' +
+        '<button class="btn ghost" id="clear">Очистить</button></div>' +
+        '<p class="err hidden" id="perr"></p>' +
+        '<div id="people"></div>' +
+      "</div>" +
+      '<div class="card" id="draw-card">' +
+        '<h2>2. Жеребьёвка</h2>' +
+        '<p class="sub" id="draw-state">Сначала вставьте хотя бы две анкеты.</p>' +
+        '<div class="actions">' +
+          '<button class="btn" id="draw" disabled>Провести жеребьёвку</button>' +
+          '<button class="btn ghost" id="redraw">Пережеребьёвать</button>' +
+        "</div>" +
+        '<div id="result"></div>' +
+      "</div>" +
+      '<div class="note">Ссылки содержат данные получателя: отправляйте каждому лично. ' +
+      'После пережеребьёвки старые ссылки перестают быть верными.</div>' +
+      '<div class="card"><details><summary>Как это устроено</summary>' +
+        '<p class="sub" style="margin-top:10px">Код анкеты — это закодированные ответы. Жеребьёвка идёт в вашем браузере ' +
+        'без сервера: никто не хранит анкеты централизованно. Личная ссылка содержит только анкету получателя, ' +
+        'имя Санты в ней не передаётся.</p></details></div>';
+
+    var state = { list: [], draw: null };
+
+    function peopleHtml() {
+      if (!state.list.length) return "";
+      var rows = state.list.map(function (x, i) {
+        var p = x.p;
+        return "<tr><td class=\"name\">" + esc(p.name) +
+          '<details><summary>анкета</summary>' +
+          '<p class="answer"><b>Размер</b>' + esc(p.size || "—") + "</p>" +
+          '<p class="answer"><b>Интересы</b>' + esc(p.interests || "—") + "</p>" +
+          '<p class="answer"><b>Обрадуется</b>' + esc(p.joy || "—") + "</p>" +
+          '<p class="answer no"><b>НЕТ</b>' + esc(p.no || "—") + "</p>" +
+          '<p class="answer"><b>Сюрпризы</b>' + esc(jokesText(p.jokes)) + "</p></details></td>" +
+          '<td><button class="btn ghost small" data-rm="' + i + '">убрать</button></td></tr>';
+      }).join("");
+      return '<table><thead><tr><th>Участник (' + state.list.length + ")</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>";
+    }
+
+    function resultHtml() {
+      if (!state.draw) return "";
+      var byCode = {};
+      state.list.forEach(function (x) { byCode[normName(x.p.name)] = x; });
+      var rows = Object.keys(state.draw).map(function (giver) {
+        var target = byCode[giver];
+        if (!target) return "";
+        var link = personalLink(state.draw[giver]);
+        return "<tr><td class=\"name\">" + esc(target.p.name) + "</td><td>" + esc(unpack(state.draw[giver]).name) +
+          '</td><td class="linkcell"><a href="' + esc(link) + '" target="_blank" rel="noopener">открыть</a> ' +
+          '<button class="btn ghost small" data-copy="' + esc(link) + '">копировать</button></td></tr>';
+      }).join("");
+      return '<table style="margin-top:14px"><thead><tr><th>Кто дарит</th><th>Кому</th><th>Ссылка</th></tr></thead><tbody>' +
+        rows + "</tbody></table>";
+    }
+
+    function refresh() {
+      $("#people").innerHTML = peopleHtml();
+      var n = state.list.length;
+      var drawBtn = $("#draw"), stateEl = $("#draw-state");
+      drawBtn.disabled = n < 2;
+      drawBtn.textContent = n < 2 ? "Нужно минимум 2 анкеты" : "Провести жеребьёвку";
+      stateEl.textContent = n < 2
+        ? "Сначала вставьте хотя бы две анкеты."
+        : "Анкет: " + n + ". " + (state.draw ? "Жеребьёвка уже проведена — ссылки ниже." : "Можно проводить жеребьёвку.");
+      $("#result").innerHTML = resultHtml();
+      $("#draw-card")["data-ready"] = String(n);
+      document.querySelectorAll("[data-rm]").forEach(function (b) {
+        b.onclick = function () {
+          state.list.splice(Number(b.getAttribute("data-rm")), 1);
+          state.draw = null; sync(); refresh();
+        };
+      });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.onclick = function () { copyText(b.getAttribute("data-copy"), null); b.textContent = "скопировано"; };
+      });
+    }
+
+    function sync() {
+      store("santa.admin.codes", $("#codes") ? $("#codes").value : "");
+      store("santa.admin.list", state.list.map(function (x) { return { code: x.code }; }));
+      store("santa.admin.draw", state.draw);
+    }
+
+    function doParse() {
+      var res = parseCodes($("#codes").value);
+      state.list = res.list; state.draw = null;
+      var perr = $("#perr");
+      if (res.errors) {
+        perr.textContent = "Пропущено строк: " + res.errors + " (повтор ФИО или битый код)";
+        perr.classList.remove("hidden");
+      } else perr.classList.add("hidden");
+      sync(); refresh();
+    }
+
+    $("#codes").addEventListener("input", sync);
+    $("#parse").onclick = doParse;
+    $("#clear").onclick = function () { $("#codes").value = ""; state.list = []; state.draw = null; sync(); refresh(); $("#perr").classList.add("hidden"); };
+    $("#draw").onclick = function () {
+      var names = state.list.map(function (x) { return normName(x.p.name); });
+      if (names.length < 2) return;
+      var order = sattolo(names), pairs = {};
+      for (var i = 0; i < order.length; i++) pairs[order[i]] = order[(i + 1) % order.length];
+      var byName = {};
+      state.list.forEach(function (x) { byName[normName(x.p.name)] = x.code; });
+      state.draw = {};
+      Object.keys(pairs).forEach(function (g) { state.draw[g] = byName[pairs[g]]; });
+      sync(); refresh();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    };
+    $("#redraw").onclick = function () {
+      if (state.draw && !window.confirm("Пережеребьёвка заменит пары, старые ссылки станут неверными. Продолжить?")) return;
+      state.draw = null; $("#draw").click();
+    };
+
+    // восстановление
+    var saved = store("santa.admin.list") || [];
+    state.list = saved.filter(function (x) { try { unpack(x.code); return true; } catch (e) { return false; } })
+      .map(function (x) { return { code: x.code, p: unpack(x.code) }; });
+    state.draw = savedDraw || null;
+    refresh();
+  }
+
+  // ------------------------------------------------------------- роутер
+
+  function route() {
+    var hash = location.hash.replace(/^#/, "");
+    window.scrollTo(0, 0);
+    if (hash === "admin") return renderAdmin();
+    if (hash.length > 10) return renderMe(hash);
+    return renderForm();
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
