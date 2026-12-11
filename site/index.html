@@ -341,11 +341,20 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
     return lines.join("\n");
   }
 
+  // номер организатора в любом виде → wa.me/<цифры>
+  function waTarget() {
+    var v = String(CONFIG.adminWhatsApp || "").trim();
+    if (!v) return "https://wa.me/?text=";
+    if (/^https?:/i.test(v)) return v.split("?")[0] + "?text=";
+    var d = v.replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "8") d = "7" + d.slice(1);
+    if (d.length === 10) d = "7" + d;
+    return d ? "https://wa.me/" + d + "?text=" : "https://wa.me/?text=";
+  }
+
   function shareLinks(text) {
     var enc = encodeURIComponent(text);
-    var wa = CONFIG.adminWhatsApp
-      ? "https://wa.me/" + CONFIG.adminWhatsApp + "?text=" + enc
-      : "https://wa.me/?text=" + enc;
+    var wa = waTarget() + enc;
     var tg = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + enc;
     var mail = "mailto:" + encodeURIComponent(CONFIG.adminEmail || "") +
       "?subject=" + encodeURIComponent("Тайный Санта — анкета") +
@@ -399,6 +408,9 @@ footer{margin-top:28px; color:#8fb7a5; font-size:12.5px; text-align:center; lett
       '<div class="card hidden" id="done">' +
         '<h2><span class="dot"></span>Анкета готова 🎁</h2>' +
         '<p class="sub">Осталось отправить её организатору — выберите удобный способ. Ничего вводить и регистрироваться не нужно.</p>' +
+        (CONFIG.adminWhatsApp
+          ? '<div class="note" style="margin-top:0">Кнопка ниже откроет чат с организатором — останется нажать «Отправить».</div>'
+          : "") +
         '<div class="share-row">' +
           '<a class="btn wa" id="sh-wa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
           '<a class="btn tg" id="sh-tg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>' +
